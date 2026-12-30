@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DVein poster wall</title>
+<meta name="description" content="5,000 DVein Innovations poster designs, ready to post for Sahana, Nithish, Jayasri and Elumalai.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Crect x='9' y='6' width='14' height='19' rx='3' fill='none' stroke='%23ff2440' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="f/tilt-neon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="f/logo-dark.webp" alt="DVein Innovations" width="520" height="203">
+  <button class="btn quiet" id="saved" aria-pressed="false">Saved <b id="savedN">0</b></button>
+</header>
+
+<section class="hero">
+  <div class="sign">
+    <h1>5,000 posters for</h1>
+    <div class="names" role="radiogroup" aria-label="Whose contact is on the posters"></div>
+    <p class="who" id="who" aria-live="polite"></p>
+  </div>
+  <div class="tilt"><div class="plane" id="plane"></div></div>
+</section>
+
+<div class="bar" id="bar">
+  <div class="row">
+    <label class="search"><span class="vh">Search posters</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+      <input id="q" type="search" placeholder="Search a course, a word or a number" autocomplete="off" enterkeyhint="search"></label>
+    <div class="cols" id="cols" role="group" aria-label="Filter by main colour"></div>
+    <button class="btn" id="mix">Shuffle</button>
+    <label class="size"><span>Size</span><input id="size" type="range" min="130" max="420" step="10" aria-label="Poster size on the wall"></label>
+  </div>
+  <nav class="cats" id="cats" aria-label="Poster type"></nav>
+</div>
+
+<main>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="wall" id="wall"></div>
+  <div class="none" id="none" hidden><p>No poster matches this.</p><button class="btn" id="reset">Clear search and filters</button></div>
+  <div id="end"></div>
+</main>
+
+<div class="tray" id="tray" hidden>
+  <p><b id="trayN">0</b> <span id="trayW">posters picked</span></p>
+  <label class="all"><input type="checkbox" id="all4"> All 4 contacts</label>
+  <button class="btn hot" id="zip">Download ZIP</button>
+  <button class="btn quiet" id="clear">Clear</button>
+</div>
+
+<dialog id="view" aria-label="Poster">
+  <button class="x" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="nav prev" id="prev" aria-label="Previous poster"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button class="nav next" id="next" aria-label="Next poster"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  <div class="stage"><div class="big" id="big"></div></div>
+  <aside class="side">
+    <p class="no" id="vno"></p>
+    <h2 id="vh"></h2>
+    <p class="cat" id="vc"></p>
+    <div class="names small" role="radiogroup" aria-label="Whose contact is on this poster"></div>
+    <div class="acts">
+      <button class="btn hot" id="dl">Download JPG</button>
+      <button class="btn" id="share">Share</button>
+      <button class="btn" id="save" aria-pressed="false">Save</button>
+      <button class="btn" id="pick" aria-pressed="false">Pick for ZIP</button>
+    </div>
+    <p class="note">1080 × 1350 px, the Instagram portrait size.</p>
+  </aside>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<noscript><p style="padding:2rem">Turn on JavaScript to see the poster wall.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
